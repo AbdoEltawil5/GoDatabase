@@ -3,19 +3,18 @@ package controllers
 import (
 	"io"
 	"net/http"
-
-	"fmt"
+	"log"
 	"github.com/gin-gonic/gin"
-	"godb/github.com/services"
+	"godb/github.com/services/webhook"
 )
 
 func WebhookHandler(context *gin.Context) {
 
-	fmt.Println("WebhookHandler called")
+	log.Println("WebhookHandler called")
 
-	fmt.Println("Request Headers:", context.Request.Header)
+	log.Println("Request Headers:", context.Request.Header)
 
-	fmt.Println("Request Body:", context.Request.Body)
+	log.Println("Request Body:", context.Request.Body)
 
 	body, err := io.ReadAll(context.Request.Body)
 	if err != nil {
@@ -23,7 +22,7 @@ func WebhookHandler(context *gin.Context) {
 		return
 	}
 
-	if err := services.CreateWebhookEvent(body); err != nil {
+	if err := webhook.CreateWebhookEvent(body); err != nil {
 		context.JSON(http.StatusInternalServerError, gin.H{"error": "failed to store webhook event"})
 		return
 	}
