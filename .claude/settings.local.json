@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find . -type f -not -path \"*/\\\\.*\")",
+      "Bash(go env *)",
+      "Bash(go build *)",
+      "Bash(find . -iname \"faq_node.go\" -not -path \"*/\\\\.*\")",
+      "Bash(find . -iname \"*migrat*\" -not -path \"*/\\\\.*\")",
+      "Bash(where psql *)",
+      "Bash(psql --version)",
+      "PowerShell($PROFILE)",
+      "Bash(find . -iname \"*Business FAQ*\" -not -path \"*/\\\\.*\")",
+      "Bash(find . -iname \"*.md\" -not -path \"*/\\\\.*\")",
+      "Bash(gofmt -l -w .)",
+      "Bash(find . -iname \"*FAQ*\" -not -path \"*/\\\\.*\")",
+      "Bash(python3 -c ' *)",
+      "PowerShell(Get-Command python, python3, py -ErrorAction SilentlyContinue)",
+      "Bash(extract-text \"FAQs - Whatsapp.xlsx\")",
+      "Bash(command -v unzip)",
+      "Bash(command -v 7z)",
+      "Bash(command -v 7z.exe)",
+      "Read(//c/Program Files/Microsoft Office/**)",
+      "Bash(where.exe python *)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\ABDOEL~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--D-Go-GoDatabase\\\\40518fc5-19ce-4450-a82d-17278bdccd8b\\\\scratchpad\\\\gen_faq_sql.ps1\")",
+      "Bash(find . -iname \"webhoo*\" -not -path \"*/\\\\.*\")",
+      "Bash(ls controllers *)",
+      "Bash(go get *)",
+      "Bash(gofmt -l -w models/Incoming_webhook.go)",
+      "Bash(find . -iname \"*repository*\" -not -path \"*/\\\\.*\")"
+    ]
+  }
+}
