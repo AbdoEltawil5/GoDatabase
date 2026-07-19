@@ -4,17 +4,17 @@ import (
 	"io"
 	"net/http"
 
+	"fmt"
 	"github.com/gin-gonic/gin"
 	"godb/github.com/services"
-	"fmt"
 )
 
 func WebhookHandler(context *gin.Context) {
 
 	fmt.Println("WebhookHandler called")
-	
+
 	fmt.Println("Request Headers:", context.Request.Header)
-	
+
 	fmt.Println("Request Body:", context.Request.Body)
 
 	body, err := io.ReadAll(context.Request.Body)
