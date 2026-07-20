@@ -11,8 +11,15 @@ type DatabaseConfig struct {
 	AutoMigrate bool
 }
 
+type RedisConfig struct {
+	Addr     string
+	Password string
+	DB       int
+}
+
 type Config struct {
 	Database DatabaseConfig
+	Redis    RedisConfig
 }
 
 func Load() (Config, error) {
@@ -25,6 +32,11 @@ func Load() (Config, error) {
 			ConnMaxLifetime:  5 * time.Minute,
 
 			AutoMigrate: true,
+		},
+		Redis: RedisConfig{
+			Addr:     "localhost:6379",
+			Password: "",
+			DB:       0,
 		},
 	}
 

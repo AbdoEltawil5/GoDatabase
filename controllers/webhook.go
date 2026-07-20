@@ -1,11 +1,11 @@
 package controllers
 
 import (
-	"io"
-	"net/http"
-	"log"
 	"github.com/gin-gonic/gin"
 	"godb/github.com/services/webhook"
+	"io"
+	"log"
+	"net/http"
 )
 
 func WebhookHandler(context *gin.Context) {
@@ -26,6 +26,7 @@ func WebhookHandler(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"error": "failed to store webhook event"})
 		return
 	}
+
 
 	context.Status(http.StatusOK)
 }

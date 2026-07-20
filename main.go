@@ -5,6 +5,7 @@ import (
 	"godb/github.com/config"
 	"godb/github.com/controllers"
 	"godb/github.com/db"
+	"godb/github.com/redis"
 )
 
 /*
@@ -31,6 +32,12 @@ func main() {
 	}
 
 	err = db.Init(&config.Database)
+
+	if err != nil {
+		panic(err)
+	}
+
+	err = redis.Init(&config.Redis)
 
 	if err != nil {
 		panic(err)
