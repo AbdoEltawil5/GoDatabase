@@ -26,7 +26,8 @@
       "Bash(ls controllers *)",
       "Bash(go get *)",
       "Bash(gofmt -l -w models/Incoming_webhook.go)",
-      "Bash(find . -iname \"*repository*\" -not -path \"*/\\\\.*\")"
+      "Bash(find . -iname \"*repository*\" -not -path \"*/\\\\.*\")",
+      "Bash(find . -path \"*/services/*\" -not -path \"*/\\\\.*\")"
     ]
   }
 }

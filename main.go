@@ -1,11 +1,14 @@
 package main
 
 import (
+	"context"
+
 	"github.com/gin-gonic/gin"
 	"godb/github.com/config"
 	"godb/github.com/controllers"
 	"godb/github.com/db"
 	"godb/github.com/redis"
+	"godb/github.com/services/webhook"
 )
 
 /*
@@ -42,6 +45,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
+	go webhook.NewWorker().Run(context.Background())
 
 	router := gin.Default()
 	router.POST("/webhook", controllers.WebhookHandler)

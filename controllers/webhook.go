@@ -27,6 +27,5 @@ func WebhookHandler(context *gin.Context) {
 		return
 	}
 
-
 	context.Status(http.StatusOK)
 }
