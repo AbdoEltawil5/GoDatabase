@@ -17,9 +17,16 @@ type RedisConfig struct {
 	DB       int
 }
 
+type WhatsAppConfig struct {
+	BaseURL       string
+	PhoneNumberId string
+	AccessToken   string
+}
+
 type Config struct {
 	Database DatabaseConfig
 	Redis    RedisConfig
+	WhatsApp WhatsAppConfig
 }
 
 func Load() (Config, error) {
@@ -37,6 +44,11 @@ func Load() (Config, error) {
 			Addr:     "localhost:6379",
 			Password: "",
 			DB:       0,
+		},
+		WhatsApp: WhatsAppConfig{
+			BaseURL:       "http://localhost:8080/v20.0",
+			PhoneNumberId: "222222222222222",
+			AccessToken:   "",
 		},
 	}
 

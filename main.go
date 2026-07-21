@@ -8,7 +8,8 @@ import (
 	"godb/github.com/controllers"
 	"godb/github.com/db"
 	"godb/github.com/redis"
-	"godb/github.com/services/webhook"
+	"godb/github.com/whatsapp"
+	"godb/github.com/workers"
 )
 
 /*
@@ -46,7 +47,10 @@ func main() {
 		panic(err)
 	}
 
-	go webhook.NewWorker().Run(context.Background())
+	workers.WaClient = whatsapp.NewClient(&config.WhatsApp)
+
+	go workers.NewWebhookWorker().Run(context.Background())
+	go workers.NewOutboxWorker().Run(context.Background())
 
 	router := gin.Default()
 	router.POST("/webhook", controllers.WebhookHandler)

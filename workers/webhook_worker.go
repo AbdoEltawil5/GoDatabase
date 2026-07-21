@@ -1,4 +1,4 @@
-package webhook
+package workers
 
 import (
 	"context"
@@ -9,22 +9,24 @@ import (
 	"github.com/lib/pq"
 
 	"godb/github.com/db"
+	"godb/github.com/models"
 	"godb/github.com/redis"
+	"godb/github.com/services/outbox"
 )
 
-type Worker struct {
+type WebhookWorker struct {
 	PollInterval time.Duration
 	BatchSize    int
 }
 
-func NewWorker() *Worker {
-	return &Worker{
+func NewWebhookWorker() *WebhookWorker {
+	return &WebhookWorker{
 		PollInterval: 2 * time.Second,
 		BatchSize:    10,
 	}
 }
 
-func (w *Worker) Run(ctx context.Context) {
+func (w *WebhookWorker) Run(ctx context.Context) {
 
 	ticker := time.NewTicker(w.PollInterval)
 	defer ticker.Stop()
@@ -46,7 +48,7 @@ type claimedEvent struct {
 	Payload []byte
 }
 
-func (w *Worker) processBatch(ctx context.Context) error {
+func (w *WebhookWorker) processBatch(ctx context.Context) error {
 
 	tx, err := db.Db.BeginTx(ctx, nil)
 	if err != nil {
@@ -101,7 +103,7 @@ func (w *Worker) processBatch(ctx context.Context) error {
 	return nil
 }
 
-func (w *Worker) handle(ctx context.Context, e claimedEvent) {
+func (w *WebhookWorker) handle(ctx context.Context, e claimedEvent) {
 
 	if err := processPayload(e.Payload); err != nil {
 		db.Db.ExecContext(ctx, `UPDATE webhook_events SET status = 'pending', attempts = attempts + 1, last_error = $1 WHERE id = $2`, err.Error(), e.Id)
@@ -185,8 +187,11 @@ func processPayload(payload []byte) error {
 	}
 
 	if wasSet {
-
 		log.Println("new conversation created for user:", waIds[0], "conversation id:", conversationId)
+
+		if err := raiseFirstConversationEvent(waIds[0], conversationId); err != nil {
+			return err
+		}
 
 	} else {
 		conversationId, err = redis.Rdb.Get(context.Background(), "users:"+waIds[0]).Result()
@@ -194,8 +199,32 @@ func processPayload(payload []byte) error {
 			return err
 		}
 		log.Println("conversation already exists for user:", waIds[0], "conversation id:", conversationId)
-
 	}
 
 	return nil
+}
+
+func raiseFirstConversationEvent(waId string, conversationId string) error {
+
+	payload, err := json.Marshal(map[string]string{
+		"wa_id":           waId,
+		"conversation_id": conversationId,
+	})
+	if err != nil {
+		return err
+	}
+
+	event := models.NewOutboxEvent("FirstConversation", payload)
+
+	tx, err := db.Db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+
+	if err := outbox.Insert(tx, event); err != nil {
+		return err
+	}
+
+	return tx.Commit()
 }
