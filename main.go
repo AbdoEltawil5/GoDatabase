@@ -8,6 +8,7 @@ import (
 	"godb/github.com/controllers"
 	"godb/github.com/db"
 	"godb/github.com/redis"
+	"godb/github.com/services/faq"
 	"godb/github.com/whatsapp"
 	"godb/github.com/workers"
 )
@@ -44,6 +45,10 @@ func main() {
 	err = redis.Init(&config.Redis)
 
 	if err != nil {
+		panic(err)
+	}
+
+	if err := faq.CacheFaqTree(context.Background()); err != nil {
 		panic(err)
 	}
 
