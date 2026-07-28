@@ -27,7 +27,8 @@
       "Bash(go get *)",
       "Bash(gofmt -l -w models/Incoming_webhook.go)",
       "Bash(find . -iname \"*repository*\" -not -path \"*/\\\\.*\")",
-      "Bash(find . -path \"*/services/*\" -not -path \"*/\\\\.*\")"
+      "Bash(find . -path \"*/services/*\" -not -path \"*/\\\\.*\")",
+      "Bash(docker compose *)"
     ]
   }
 }
